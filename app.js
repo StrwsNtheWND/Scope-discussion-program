@@ -499,6 +499,10 @@ function wireStaticButtons() {
     createChecklist(buildApexSidingTrimExampleChecklist());
   });
 
+  document.getElementById("btn-example-demo").addEventListener("click", () => {
+    createChecklist(buildDemoSowAuditExampleChecklist());
+  });
+
   document.getElementById("btn-add-section").addEventListener("click", () => {
     const cl = getActive();
     if (!cl) return;
@@ -549,7 +553,8 @@ function init() {
     const bfsFinishesExample = buildBfsFinishesExampleChecklist();
     const rkGlassExample = buildRkGlassExampleChecklist();
     const apexExample = buildApexSidingTrimExampleChecklist();
-    state.checklists.push(concreteExample, esiExample, ctfExample, bakerExample, insulationExample, fireProtectionExample, sceExample, pjdExample, kgExample, bfsExample, koneExample, peteExample, hartExample, bfsFinishesExample, rkGlassExample, apexExample);
+    const demoSowAuditExample = buildDemoSowAuditExampleChecklist();
+    state.checklists.push(concreteExample, esiExample, ctfExample, bakerExample, insulationExample, fireProtectionExample, sceExample, pjdExample, kgExample, bfsExample, koneExample, peteExample, hartExample, bfsFinishesExample, rkGlassExample, apexExample, demoSowAuditExample);
     state.activeId = concreteExample.id;
     persist();
   }

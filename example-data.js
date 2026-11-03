@@ -4708,3 +4708,286 @@ function buildApexSidingTrimExampleChecklist() {
     ],
   };
 }
+
+
+// Pre-bid scope-of-work audit, NOT a bid comparison - no demolition
+// subcontractor has been selected or priced yet.
+// Alta Vista (7400 S Alton Court, Centennial, CO) - 26-901 Demolition and
+// Abatement Scope of Work (Exhibit B, Garrett Construction / TGCC).
+//
+// This checklist cross-references Exhibit B (the 129-item demo/abatement
+// SOW template TGCC intends to issue to bid) against the prime contract's
+// own governing exhibits - Exhibit A / Standard Clarifications & Exclusions
+// (dated 9/23/2026, the current version - supersedes the earlier 7/9/2026
+// Exhibit E Assumptions & Qualifications wherever the two conflict, per
+// Exhibit A's own "GMP drawings/clarifications supersede" clause) and
+// Exhibit C-1 Allowance Log (10/26/2026, final) - plus standard,
+// industry-typical demolition/abatement scope items. Use this to revise
+// Exhibit B before issuing it to bid.
+
+function buildDemoSowAuditExampleChecklist() {
+  const now = new Date().toISOString();
+
+  const item = (text, status, bidderResponse, notes) => ({
+    id: uid(),
+    text,
+    status,
+    bidderResponse: bidderResponse || "",
+    notes: notes || "",
+  });
+
+  return {
+    id: uid(),
+    createdAt: now,
+    updatedAt: now,
+    project: {
+      name: "Alta Vista",
+      location: "7400 S Alton Court, Centennial, CO 80112",
+      jobNo: "26-901",
+      date: "2026-10-26",
+      preparedBy: "",
+    },
+    gc: {
+      company: "Garrett Construction (TGCC)",
+      contact: "Nathan Orfanedes, Preconstruction Manager",
+      phone: "O: 317.886.7923 / M: 303.827.5515",
+      email: "norfanedes@thegarrettco.com",
+    },
+    bidder: {
+      company: "Demolition & Abatement Subcontractor (TBD - not yet bid)",
+      trade: "Exhibit B - Demolition and Abatement Scope of Work (pre-bid document audit)",
+      contact: "",
+      phone: "",
+      email: "",
+      amount: "No bid or pricing exists yet. This checklist is a pre-bid audit of TGCC's own Exhibit B scope-of-work template (129 items) against the prime contract's Exhibit A Standard Clarifications & Exclusions (9/23/2026, current/governing version), the superseded Exhibit E Assumptions & Qualifications (7/9/2026), and Exhibit C-1 Allowance Log (10/26/2026, final) - plus industry-standard demolition/abatement scope practice. Use it to revise Exhibit B before issuing to bid, not to evaluate a received proposal.",
+    },
+    generalNotes:
+      "Exhibit B is thorough on contractual/administrative terms (schedule, submittals, safety, site coordination, " +
+      "cleanliness, punch/warranty) but has real gaps where it should cross-reference the prime contract's own " +
+      "exclusions and assumptions - several of which create live financial exposure with NO corresponding allowance " +
+      "in Exhibit C-1 to absorb them. PRIORITY gaps, most significant first: (1) LEAD-BASED PAINT is completely " +
+      "absent from Exhibit B - Exhibit A's Division 2 clarification explicitly covers abatement \"according to the " +
+      "report provided by Partner: pre-demolition asbestos AND LEAD BASED PAINT survey report,\" but Exhibit B's " +
+      "Pre-Demolition section (items 89-94) only ever references the \"Pre-Demolition Asbestos Report\" - lead paint " +
+      "abatement, OSHA 29 CFR 1926.62 compliance, and EPA RRP Rule obligations need their own explicit items. " +
+      "(2) SALVAGE VALUE is never addressed in Exhibit B at all, despite Exhibit A stating outright \"Salvage value " +
+      "is already included in the GMP, and no credits will be issued\" - without an explicit no-salvage-rights clause " +
+      "in the subcontract itself, a demo contractor could reasonably assume they keep scrap/salvage value as is " +
+      "customary in the trade. (3) ROCK REMOVAL / BLASTING is excluded from the GMP (\"removal of 'solid rock' which " +
+      "requires a breaker or blasting is excluded\" per Exhibit A, based on an assumption the geotechnical borings' " +
+      "claystone/sandstone can be handled with a CAT D-8 dozer) with NO allowance carried for it in Exhibit C-1 - " +
+      "Exhibit B's demolition/pre-demolition sections never mention rock conditions, the geotechnical report, or a " +
+      "defined RFI/change-order trigger if blasting-grade rock is actually encountered. This is real, unbudgeted risk. " +
+      "(4) CONTAMINATED SOIL is excluded with no corresponding haul-off allowance (Standard Exclusions #3 & #9) - " +
+      "Exhibit B's VCUP item (127) addresses documentation but not a stop-work/discovery/change-order protocol if " +
+      "unknown contamination is actually found during demo excavation. (5) DEWATERING of groundwater encountered " +
+      "during excavation is excluded per Exhibit A but never mentioned in Exhibit B, despite being a realistic " +
+      "condition for footing/utility demo. None of these five gaps have construction cost built in anywhere - if any " +
+      "is encountered, it becomes an unbudgeted change order with no prior agreement on unit pricing or process. " +
+      "Also flag two drafting defects in Exhibit B itself: item 15's duration sub-list (Building / Generators / " +
+      "Concrete removal / Asphalt removal / Utility removal) was never filled in - only the top-line \"Demolition " +
+      "completion - 75 working days total\" and \"Environmental removal - 5 working days\" have numbers - and item 87 " +
+      "is a blank numbered line with no content, right before the Pre-Demolition section begins. Both should be " +
+      "fixed before this exhibit goes out to bid.",
+    sections: [
+      {
+        id: uid(),
+        title: "PRIORITY - Gaps vs. Prime Contract Exhibits (unbudgeted risk)",
+        items: [
+          item(
+            "Lead-based paint survey / abatement",
+            "needs_clarification",
+            "Exhibit A, Division 2: abatement is included \"according to the report provided by Partner: pre-demolition asbestos and lead based paint survey report.\" Exhibit B items 89-94 reference only the \"Pre-Demolition Asbestos Report (04/24/2026)\" by name and scope - lead paint is never mentioned anywhere in the 129-item SOW.",
+            "ADD a dedicated lead-based-paint item to Exhibit B's Pre-Demolition section: require the subcontractor to review the lead-based paint survey report, abate/dispose per OSHA 29 CFR 1926.62 (Lead in Construction) and applicable EPA RRP Rule requirements, and confirm this scope and its disposal documentation sit with the same subcontractor as the asbestos abatement."
+          ),
+          item(
+            "Salvage value / no-credit clause",
+            "needs_clarification",
+            "Exhibit A, Division 2: \"Removal of the existing building/conditions per the GMP demo plan is included. Salvage value is already included in the GMP, and no credits will be issued.\" Exhibit B never addresses salvage rights, ownership of scrap/salvaged materials, or a no-credit policy anywhere in its 129 items.",
+            "ADD an explicit clause to Exhibit B stating all salvage value (scrap metal, fixtures, equipment, etc.) accrues to TGCC/Owner with no credit due to the subcontractor - without this, standard trade custom could let a demo contractor assume they keep salvage proceeds."
+          ),
+          item(
+            "Rock removal / blasting - excluded scope, no allowance",
+            "needs_clarification",
+            "Exhibit A, Division 31: \"it is our assumption that this rock can be removed with a CAT D-8 bulldozer. The removal of 'solid rock' which requires a breaker or blasting is excluded.\" Exhibit C-1 Allowance Log has no rock-removal or geotechnical contingency line. Exhibit B never references the Geotechnical Report (4/7/2026) or rock conditions at all.",
+            "PRIORITY - ADD a requirement that the subcontractor review the Geotechnical Report and confirm standard-equipment-removable rock is assumed, plus a defined RFI/change-order trigger (unit price or T&M) if blasting-grade rock is actually encountered. This is real exposure with zero budget set aside for it."
+          ),
+          item(
+            "Contaminated soil discovery protocol",
+            "needs_clarification",
+            "Standard Exclusions #3 & #9: contaminated soils excavation/haul-off not described in the design documents is excluded, along with the corresponding engineered fill import. Exhibit B's VCUP item (127) covers documentation obligations but not what happens if contamination is actually discovered during demo excavation.",
+            "ADD a stop-work/notification/change-order protocol to Exhibit B for discovery of contamination not identified in the pre-demolition reports, consistent with the VCUP framework already referenced in item 127."
+          ),
+          item(
+            "Dewatering of groundwater during excavation",
+            "needs_clarification",
+            "Standard Exclusions #2: \"Dewatering of ground water encountered during excavation\" is excluded from the GMP. Exhibit B never addresses groundwater or dewatering, despite footing/foundation and utility demolition (items 112, 115, 117) being realistic conditions for encountering it.",
+            "ADD a clause to Exhibit B cross-referencing this exclusion and defining the notification/change-order process if groundwater is encountered during demo excavation."
+          ),
+          item(
+            "Material testing exclusion vs. abatement clearance testing",
+            "needs_clarification",
+            "Standard Exclusions #4: \"Material Testing excluded.\" Exhibit B's abatement items (89-94) don't clarify whether asbestos/lead clearance air testing (required before re-occupancy or further demo in abated areas) is part of this subcontractor's scope or falls under the excluded \"material testing\" bucket.",
+            "Clarify explicitly in Exhibit B whether abatement clearance testing is included in this subcontractor's scope - this is a common point of dispute between abatement contractors and GCs."
+          ),
+          item(
+            "Winter conditions billing not cross-referenced",
+            "needs_clarification",
+            "Standard Exclusions #6: \"Winter conditions are excluded and will be billed monthly based on actual charges.\" Exhibit B's Schedule section (items 7-16) doesn't mention this, despite demolition being an early, weather-exposed scope of work likely to run through winter months depending on award/start date.",
+            "ADD a cross-reference to the winter-conditions billing clause in Exhibit B's Schedule section so the subcontractor prices/plans around it rather than assuming it's silent (included)."
+          ),
+        ],
+      },
+      {
+        id: uid(),
+        title: "Typical Demolition Scope Items to ADD (industry-standard, not currently in Exhibit B)",
+        items: [
+          item(
+            "Utility locates / Call-Before-You-Dig (811)",
+            "needs_clarification",
+            "Exhibit B assumes utility demolition (items 108, 115, 117, 119) but never explicitly requires locates/811 tickets prior to excavation.",
+            "ADD an explicit requirement for the subcontractor to pull locates before any excavation, consistent with standard practice and most AHJ requirements."
+          ),
+          item(
+            "Pre-demolition condition survey / vibration monitoring of adjacent structures & utilities",
+            "needs_clarification",
+            "Not addressed anywhere in Exhibit B.",
+            "Standard on sites adjacent to existing development, infrastructure, or utilities in active use - ADD a pre-demolition condition survey and, if warranted by proximity, vibration monitoring during demolition to protect against post-demo damage claims."
+          ),
+          item(
+            "Rodent control / extermination certificate prior to demolition",
+            "needs_clarification",
+            "Not addressed anywhere in Exhibit B.",
+            "Many AHJs (confirm with City of Centennial) require a rodent abatement certificate before issuing a demolition permit - ADD this as a pre-demolition permit prerequisite if applicable locally."
+          ),
+          item(
+            "SWPPP / erosion control responsibility during the demo phase",
+            "needs_clarification",
+            "Exhibit B item 101 covers dust mitigation (water truck/hoses) but not stormwater pollution prevention. Exhibit A, Division 31 #1 lists \"Erosion Control Measures required by Applicable Laws and Governmental Authorities\" as included, but doesn't say which subcontractor (demo vs. earthwork/sitework) is responsible for SWPPP compliance during the demolition phase specifically.",
+            "Clarify in Exhibit B whether this demolition subcontractor or a separate sitework/earthwork subcontractor holds SWPPP/erosion-control responsibility while demolition is active, to avoid a gap between the two scopes."
+          ),
+          item(
+            "Protection of trees/vegetation NOT being removed",
+            "needs_clarification",
+            "Exhibit B item 111 addresses removal of trees called out in the contract drawings, and makes the subcontractor liable for damage to \"existing landscape at the Right of Way,\" but never requires tree protection fencing/measures for trees and vegetation that are meant to REMAIN.",
+            "ADD a tree/vegetation protection requirement (fencing, root zone protection) for anything not scheduled for removal, standard on most demolition scopes with retained landscaping."
+          ),
+          item(
+            "Written utility disconnect confirmations before structural demolition",
+            "needs_clarification",
+            "Exhibit B item 123 addresses the Xcel transformer de-energization sequence specifically, but there's no general requirement for written utility disconnect/clearance confirmations (electric, gas) from each serving utility before structural demolition begins elsewhere on site.",
+            "ADD a general requirement for written disconnect confirmation from each utility prior to demolishing any structure they serve - a standard safety/liability documentation step, not just for the one transformer called out."
+          ),
+          item(
+            "Site security / fencing against trespass during the demo phase",
+            "needs_clarification",
+            "Exhibit B item 45 addresses parking/staging but not site security. A vacant, partially-demolished site is a real liability/trespass concern.",
+            "Confirm who provides perimeter security fencing during the demo phase (this subcontractor vs. a separate fencing/sitework scope) and add to Exhibit B if it belongs here."
+          ),
+          item(
+            "PCB-containing equipment and universal waste handling",
+            "needs_clarification",
+            "Exhibit B item 90 bundles \"all LED, lead, asbestos, refrigerant, lights, gas, etc.\" into one general hazmat-removal clause without naming PCBs (e.g., in older transformers/ballasts) or universal waste (fluorescent tubes, batteries, mercury thermostats) specifically.",
+            "Tighten item 90's language to explicitly name PCB-containing equipment and universal waste categories rather than relying on a general \"etc.\" - confirm the Pre-Demolition Asbestos Report actually surveyed for these, since its name suggests an asbestos-only scope."
+          ),
+          item(
+            "Demolition/sitework scope boundary after \"clean and bare site\"",
+            "needs_clarification",
+            "Exhibit B item 84 states the subcontractor's intent is to \"provide Contractor with a clean and bare site\" upon completion, and item 121 requires backfilling/compacting trenches and voids - but it's not explicit whether this demo scope includes rough grading to a finished subgrade or stops at backfill/compaction only.",
+            "Clarify the exact handoff point to the earthwork/sitework subcontractor (backfilled-and-compacted vs. graded-to-subgrade) to avoid a scope gap at the seam between the two trades."
+          ),
+        ],
+      },
+      {
+        id: uid(),
+        title: "Items to Edit / Clarify in Exhibit B (ambiguous language)",
+        items: [
+          item(
+            "Item 85 - open-ended scope list (\"etc.\")",
+            "needs_clarification",
+            "\"This subcontract is for the complete demolition of all items existing on site. This includes but is not limited to buildings, gates, generators, hardscapes, utilities, asphalt, concrete, footings, trees/vegetation, etc.\"",
+            "Recommend either a closed, exhaustive list or an explicit cross-reference to a specific demolition plan/drawing set - open-ended \"etc.\" language on a lump-sum demo scope is a common source of later change-order disputes."
+          ),
+          item(
+            "Item 123 - transformer removal doesn't cross-reference hazmat handling",
+            "needs_clarification",
+            "\"Existing Transformer shall remain in place and operational (HOT)... Once Public Utility (Xcel Energy) de-energizes transformer, Subcontractor will demo & remove transformer and existing utility lines, if required by Xcel.\"",
+            "Cross-reference items 90/92's hazmat handling/disposal requirements explicitly here, since older pad-mount transformers can contain PCB-laden oil requiring special handling distinct from general demolition debris."
+          ),
+          item(
+            "\"Buried debris\" exclusion used inconsistently without a single definition",
+            "needs_clarification",
+            "The phrase \"excludes buried debris\" (or equivalent) appears at items 110, 112c, and 115a without ever defining what counts as \"buried debris\" versus in-scope buried utilities, old foundations, or footings.",
+            "Define \"buried debris\" once, clearly, and use that definition consistently - this exclusion is likely to become a major change-order flashpoint once excavation starts and unknown buried material from prior construction is found."
+          ),
+          item(
+            "Item 113 - backfill sourcing doesn't address fill shortfalls",
+            "needs_clarification",
+            "\"Subcontractor shall backfill void using native material from the site that is replaced and compacted back in lifts.\" Assumes on-site soil is sufficient/suitable for backfill but doesn't address what happens if it isn't.",
+            "Cross-reference Exhibit A's Division 31 \"Grading/Soil Export allowance\" ($400,000, per Exhibit C-1) - clarify whether fill shortfalls draw from that allowance or are this subcontractor's responsibility to source/import."
+          ),
+        ],
+      },
+      {
+        id: uid(),
+        title: "Drafting Defects in Exhibit B (fix before issuing to bid)",
+        items: [
+          item(
+            "Item 15 - duration sub-list never filled in",
+            "needs_clarification",
+            "\"Agreed upon durations for: Durations start once City and State permits are approved. a. Demolition completion - 75 working days total b. Environmental removal - 5 working days c. Building - d. Generators - e. Concrete removal - f. Asphalt removal - g. Utility removal -\" - sub-items c through g have no numbers entered.",
+            "Fill in the blank durations before issuing to bid - item 12 requires the subcontractor to notify TGCC within 24 hours if a duration is \"deemed insufficient,\" which is meaningless against blank fields."
+          ),
+          item(
+            "Item 87 - blank numbered line",
+            "needs_clarification",
+            "Item \"87.\" appears with no text, directly between item 86 (utility termination at the property line, performed by others) and item 88 (subcontractor to provide labor/equipment/hauling/etc.).",
+            "Fill in or remove this line - as drafted it's an orphaned list number with no content."
+          ),
+        ],
+      },
+      {
+        id: uid(),
+        title: "Well-Covered Items (acknowledged, no action needed)",
+        items: [
+          item(
+            "Sole-source demolition/abatement responsibility",
+            "acknowledged",
+            "Item 4: subcontractor is the sole demolition and abatement subcontractor on the project, responsible for all demo/abatement scope per the contract documents unless specifically excluded.",
+            ""
+          ),
+          item(
+            "Permits and fees",
+            "acknowledged",
+            "Item 100: subcontractor submits for and obtains all State and City demolition permits, fees included in the subcontract.",
+            ""
+          ),
+          item(
+            "Haul-off route compliance",
+            "acknowledged",
+            "Item 96: subcontractor must abide by the haul-off route provided by TGCC and local authorities, responsible for ramifications (street sweeping, fees) if not followed.",
+            ""
+          ),
+          item(
+            "Hazmat disposal documentation and recycling tickets",
+            "acknowledged",
+            "Items 90-92, 124-125: subcontractor responsible for hazardous waste disposal/documentation, recycling tickets, and compliance with EPA/laws - undocumented or unlawful export/dumping is at the subcontractor's expense.",
+            "Good coverage for asbestos specifically - extend the same rigor explicitly to lead paint and PCB/universal waste per the gaps flagged above."
+          ),
+          item(
+            "Traffic control for ROW work",
+            "acknowledged",
+            "Item 129: thorough coverage of coordination, permits, permit fees, setup/removal, and final approvals if the subcontractor is awarded ROW work.",
+            ""
+          ),
+          item(
+            "Missed-item recall obligation",
+            "acknowledged",
+            "Items 98 and 92: if the subcontractor misses demolishing/removing material (underground pipes, concrete, abatement items) discovered later, they must return to remove it at no additional cost.",
+            ""
+          ),
+        ],
+      },
+    ],
+  };
+}
