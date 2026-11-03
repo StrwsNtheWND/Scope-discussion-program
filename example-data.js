@@ -4771,9 +4771,12 @@ function buildDemoSowAuditExampleChecklist() {
       "Pre-Demolition section (items 89-94) only ever references the \"Pre-Demolition Asbestos Report\" - lead paint " +
       "abatement, OSHA 29 CFR 1926.62 compliance, and EPA RRP Rule obligations need their own explicit items. " +
       "(2) SALVAGE VALUE is never addressed in Exhibit B at all, despite Exhibit A stating outright \"Salvage value " +
-      "is already included in the GMP, and no credits will be issued\" - without an explicit no-salvage-rights clause " +
-      "in the subcontract itself, a demo contractor could reasonably assume they keep scrap/salvage value as is " +
-      "customary in the trade. (3) ROCK REMOVAL / BLASTING is excluded from the GMP (\"removal of 'solid rock' which " +
+      "is already included in the GMP, and no credits will be issued\" - meaning TGCC's price to the Owner already " +
+      "assumes the subcontractor's lump sum nets out any salvage value they capture (standard demo-industry practice), " +
+      "not that TGCC/Owner retains ownership of salvage. Without a clause requiring the subcontractor's price to " +
+      "reflect that assumption and barring any additional credit claim for salvage, a demo contractor could price " +
+      "the work without netting salvage value at all and later treat scrap/resale proceeds as pure upside. " +
+      "(3) ROCK REMOVAL / BLASTING is excluded from the GMP (\"removal of 'solid rock' which " +
       "requires a breaker or blasting is excluded\" per Exhibit A, based on an assumption the geotechnical borings' " +
       "claystone/sandstone can be handled with a CAT D-8 dozer) with NO allowance carried for it in Exhibit C-1 - " +
       "Exhibit B's demolition/pre-demolition sections never mention rock conditions, the geotechnical report, or a " +
@@ -4801,10 +4804,10 @@ function buildDemoSowAuditExampleChecklist() {
             "ADD a dedicated lead-based-paint item to Exhibit B's Pre-Demolition section: require the subcontractor to review the lead-based paint survey report, abate/dispose per OSHA 29 CFR 1926.62 (Lead in Construction) and applicable EPA RRP Rule requirements, and confirm this scope and its disposal documentation sit with the same subcontractor as the asbestos abatement."
           ),
           item(
-            "Salvage value / no-credit clause",
+            "Salvage value captured in subcontractor's lump sum price",
             "needs_clarification",
-            "Exhibit A, Division 2: \"Removal of the existing building/conditions per the GMP demo plan is included. Salvage value is already included in the GMP, and no credits will be issued.\" Exhibit B never addresses salvage rights, ownership of scrap/salvaged materials, or a no-credit policy anywhere in its 129 items.",
-            "ADD an explicit clause to Exhibit B stating all salvage value (scrap metal, fixtures, equipment, etc.) accrues to TGCC/Owner with no credit due to the subcontractor - without this, standard trade custom could let a demo contractor assume they keep salvage proceeds."
+            "Exhibit A, Division 2: \"Removal of the existing building/conditions per the GMP demo plan is included. Salvage value is already included in the GMP, and no credits will be issued.\" This means TGCC's price to the Owner already assumes the demo subcontractor's lump sum reflects/nets out any value they capture from salvaged materials (scrap metal, fixtures, equipment, etc.) - standard demo-industry practice of discounting a bid against anticipated resale value - not that ownership of salvage passes to TGCC/Owner. Exhibit B never addresses this assumption anywhere in its 129 items.",
+            "ADD a clause to Exhibit B requiring the subcontractor's lump sum price to reflect/net out any salvage value they anticipate capturing, and stating no additional credit will be issued to the subcontractor for salvage beyond what's already netted into their lump sum - this flows down the same no-additional-credit assumption TGCC has already represented to the Owner, so a sub can't later claim salvage revenue as extra profit on top of their bid."
           ),
           item(
             "Rock removal / blasting - excluded scope, no allowance",
