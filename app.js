@@ -503,6 +503,18 @@ function wireStaticButtons() {
     createChecklist(buildDemoSowAuditExampleChecklist());
   });
 
+  document.getElementById("btn-example-staking").addEventListener("click", () => {
+    createChecklist(buildStakingSowAuditExampleChecklist());
+  });
+
+  document.getElementById("btn-example-erosion").addEventListener("click", () => {
+    createChecklist(buildErosionControlSowAuditExampleChecklist());
+  });
+
+  document.getElementById("btn-example-concrete-sow").addEventListener("click", () => {
+    createChecklist(buildConcreteSowAuditExampleChecklist());
+  });
+
   document.getElementById("btn-add-section").addEventListener("click", () => {
     const cl = getActive();
     if (!cl) return;
@@ -554,7 +566,10 @@ function init() {
     const rkGlassExample = buildRkGlassExampleChecklist();
     const apexExample = buildApexSidingTrimExampleChecklist();
     const demoSowAuditExample = buildDemoSowAuditExampleChecklist();
-    state.checklists.push(concreteExample, esiExample, ctfExample, bakerExample, insulationExample, fireProtectionExample, sceExample, pjdExample, kgExample, bfsExample, koneExample, peteExample, hartExample, bfsFinishesExample, rkGlassExample, apexExample, demoSowAuditExample);
+    const stakingSowAuditExample = buildStakingSowAuditExampleChecklist();
+    const erosionControlSowAuditExample = buildErosionControlSowAuditExampleChecklist();
+    const concreteSowAuditExample = buildConcreteSowAuditExampleChecklist();
+    state.checklists.push(concreteExample, esiExample, ctfExample, bakerExample, insulationExample, fireProtectionExample, sceExample, pjdExample, kgExample, bfsExample, koneExample, peteExample, hartExample, bfsFinishesExample, rkGlassExample, apexExample, demoSowAuditExample, stakingSowAuditExample, erosionControlSowAuditExample, concreteSowAuditExample);
     state.activeId = concreteExample.id;
     persist();
   }

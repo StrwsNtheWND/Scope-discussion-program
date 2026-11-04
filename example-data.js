@@ -4994,3 +4994,434 @@ function buildDemoSowAuditExampleChecklist() {
     ],
   };
 }
+
+function buildStakingSowAuditExampleChecklist() {
+  const now = new Date().toISOString();
+
+  const item = (text, status, bidderResponse, notes) => ({
+    id: uid(),
+    text,
+    status,
+    bidderResponse: bidderResponse || "",
+    notes: notes || "",
+  });
+
+  return {
+    id: uid(),
+    createdAt: now,
+    updatedAt: now,
+    project: {
+      name: "Alta Vista",
+      location: "7400 S Alton Court, Centennial, CO 80112",
+      jobNo: "26-901",
+      date: "2026-10-26",
+      preparedBy: "",
+    },
+    gc: {
+      company: "Garrett Construction (TGCC)",
+      contact: "Nathan Orfanedes, Preconstruction Manager",
+      phone: "O: 317.886.7923 / M: 303.827.5515",
+      email: "norfanedes@thegarrettco.com",
+    },
+    bidder: {
+      company: "Staking Subcontractor (TBD - not yet bid)",
+      trade: "Staking Scope of Work (pre-bid document audit)",
+      contact: "",
+      phone: "",
+      email: "",
+      amount: "No bid or pricing exists yet. This checklist is a pre-bid audit of TGCC's own Staking scope-of-work template against the prime contract's Exhibit A/E Division 2 staking/surveying language, the companion Initial Erosion Control SOW, and other already-built trade checklists on this project (KONE elevators, BFS wood trusses) - plus industry-standard staking/survey practice. Use it to revise the SOW before issuing to bid.",
+    },
+    generalNotes:
+      "This Staking SOW's most consequential issue is a drafting defect: the document header reads \"Initial Erosion " +
+      "Control Scope of Work,\" even though every item in the body (fencing, over-lot grading, building layout, " +
+      "curb/gutter, retaining walls, pool, asphalt blue-topping, underground utilities, elevator pits, detached " +
+      "walks, fine grading, rain gardens, certifications, as-built verification) is staking/survey scope. Confirmed " +
+      "by reading the separate, correctly-titled Initial Erosion Control SOW side by side with it - the two " +
+      "documents' content never overlaps, so this is a copy-paste error in the header, not an alternate naming " +
+      "convention. Fix the title before this goes out to bid; as drafted, a subcontractor signing it is technically " +
+      "acknowledging the wrong scope of work. The next most significant finding is a hard undercount: the elevator " +
+      "pit staking item scopes \"all three buildings,\" but the project has 7 elevator-equipped apartment buildings " +
+      "(3 Type I + 2 Type II + 2 Type IA, confirmed against both Exhibit A/E's building breakdown and the KONE " +
+      "elevator proposal's \"7 Traction Passenger Elevators\") - as written, 4 buildings' worth of elevator pit " +
+      "staking and footing-pinning mobilization is missing from scope. Beyond those two, this is otherwise a " +
+      "comprehensive, well-structured staking scope - the rain garden count matches Exhibit A's \"(2) rain gardens\" " +
+      "exactly, and the site/building staking list is typical and complete - with only a handful of smaller " +
+      "clarifications worth adding.",
+    sections: [
+      {
+        id: uid(),
+        title: "PRIORITY - Title Mismatch & Scope Undercount",
+        items: [
+          item(
+            "Document title mislabeled \"Initial Erosion Control Scope of Work\"",
+            "needs_clarification",
+            "Document header: \"26-901 - Alta Vista (7400 Alton) Initial Erosion Control Scope of Work.\" Every item in the body (fencing, over-lot grading/certification, building layout, curb/gutter, retaining walls, pool, asphalt blue-topping, underground utilities, elevator pits, detached walks, fine grading, rain gardens, certifications, as-built verification) is staking/survey scope. Confirmed against the separate, correctly-titled Initial Erosion Control SOW, whose content (silt fence, inlet/outlet protection, erosion control blanket, vehicle tracking controls, etc.) never overlaps with this document at all.",
+            "CORRECT the title to \"Staking Scope of Work\" before issuing to bid - as drafted, a subcontractor signing this exhibit is technically acknowledging the wrong scope of work, and it will be misfiled by anyone searching by title rather than content."
+          ),
+          item(
+            "Elevator pit staking scoped to only 3 of 7 buildings",
+            "needs_clarification",
+            "\"Stake the four corners of each elevator pit (in all three buildings) once, including a separate mobilization for pinning the footings.\" Alta Vista has 7 elevator-equipped apartment buildings (3 Type I + 2 Type II + 2 Type IA), confirmed against Exhibit A/E's building breakdown and the KONE elevator proposal's \"7 Traction Passenger Elevators.\"",
+            "REVISE to the correct count (7 buildings) - as written this under-scopes elevator pit staking and its separate footing-pinning mobilization by 4 buildings' worth of work."
+          ),
+        ],
+      },
+      {
+        id: uid(),
+        title: "Typical Staking Scope Items to ADD",
+        items: [
+          item(
+            "Final ALTA survey exclusion not stated",
+            "needs_clarification",
+            "Exhibit A, Division 2 states staking \"excludes final ALTA survey,\" but this SOW never mentions the ALTA survey anywhere.",
+            "ADD an explicit exclusion for the final ALTA survey so there's no ambiguity about who performs/pays for it - it's clearly excluded per the prime contract, but a subcontractor reading only this SOW wouldn't know that."
+          ),
+          item(
+            "Building Layout item doesn't state a total structure count",
+            "needs_clarification",
+            "\"Stake all major building corners using pre-calculated offsets and provide a benchmark for each building\" is open-ended and never states the total structure count (7 apartment + 7 townhome + clubhouse + maintenance = 16 structures, per Exhibit A/E and the BFS wood truss checklist's building breakdown).",
+            "CONFIRM in writing, before award, that pricing covers all 16 structures rather than a subset - the same kind of silent undercount risk flagged on the elevator pit item, just without an explicit (wrong) number to catch it by."
+          ),
+          item(
+            "Control point / benchmark protection and re-establishment",
+            "needs_clarification",
+            "Not addressed anywhere in this SOW.",
+            "ADD a requirement to protect primary control points/benchmarks through the duration of construction and re-establish/re-certify any that are disturbed by other trades - standard on a multi-building, multi-trade site with this many mobilizations."
+          ),
+          item(
+            "As-built survey deliverable format and turnaround time",
+            "needs_clarification",
+            "\"As-Built Verification\" and the various certification items require deliverables but never specify format (CAD/PDF/GIS) or turnaround time after field work is complete.",
+            "ADD a defined deliverable format and turnaround window (e.g., X business days) for as-built surveys and certifications, so TGCC isn't waiting indefinitely on documentation needed to close out other trades' work."
+          ),
+        ],
+      },
+      {
+        id: uid(),
+        title: "Items to Edit / Clarify",
+        items: [
+          item(
+            "\"Fencing\" item scope ambiguity",
+            "needs_clarification",
+            "\"This subcontractor shall be responsible for staking the fence line as detailed in the drawings - to include silt fence and temporary fencing.\" Doesn't clarify whether \"temporary fencing\" means construction/site perimeter fencing (a physical install, different trade) or just layout/flagging of where silt fence and construction fencing go.",
+            "Clarify that this item is STAKING/LAYOUT only (marking fence lines), not furnishing or installing any fencing - cross-reference against the Initial Erosion Control SOW, which separately assigns procurement/installation of the actual silt fence."
+          ),
+          item(
+            "Over-lot grading vs. over-lot certification survey - same mobilization or separate?",
+            "needs_clarification",
+            "These appear as two separate line items (\"Over-lot Grading\" and \"Over-lot Certification Survey\") without stating whether the certification survey is a distinct, later mobilization (after grading is complete) or bundled into the same site visit.",
+            "Clarify sequencing/mobilization count for these two items - affects how many site visits the subcontractor is pricing."
+          ),
+        ],
+      },
+      {
+        id: uid(),
+        title: "Drafting Defects",
+        items: [
+          item(
+            "ID Drawings / Specifications Book dates blank",
+            "needs_clarification",
+            "Same systemic gap found across every SOW reviewed to date (Demolition, Initial Erosion Control, Building Concrete): the \"ID Drawings\" and \"Specifications Book\" revision-date fields are never filled in.",
+            "FILL IN these dates uniformly across all trade SOWs before issuing to bid - subcontractors need a defined cutoff for which drawing/spec book revision they're pricing against."
+          ),
+        ],
+      },
+      {
+        id: uid(),
+        title: "Well-Covered Items (acknowledged, no action needed)",
+        items: [
+          item(
+            "Rain garden count matches prime contract exactly",
+            "acknowledged",
+            "\"This subcontractor shall be responsible for providing staking and as-built surveys for both rain gardens.\" Matches Exhibit A, Division 33: \"Only (2) rain gardens are included (rain garden A and rain garden B).\" Exact match, no discrepancy.",
+            ""
+          ),
+          item(
+            "Comprehensive site and building staking scope",
+            "acknowledged",
+            "Scope covers over-lot grading, building layout (initial and post-footing), curb/gutter, retaining walls, pool/pool area, asphalt paving blue-topping, underground utilities, site areas, detached walks, and fine grading - a complete, typical staking scope for a project this size.",
+            ""
+          ),
+          item(
+            "Over-excavation / foundation certification responsibility clearly assigned",
+            "acknowledged",
+            "\"This subcontractor shall use all reasonable means and methods to provide the general contractor with over-excavation certifications for roadways and building structures. This also includes foundation certifications for each building.\" Clearly assigns this responsibility; no ambiguity about which trade performs it.",
+            "Worth a light cross-reference to the rock-removal/geotechnical risk flagged in the Demolition SOW audit, since over-excavation certifications implicitly assume the geotechnical conditions hold as expected - not a defect in this SOW, just a dependency worth knowing about."
+          ),
+        ],
+      },
+    ],
+  };
+}
+
+function buildErosionControlSowAuditExampleChecklist() {
+  const now = new Date().toISOString();
+
+  const item = (text, status, bidderResponse, notes) => ({
+    id: uid(),
+    text,
+    status,
+    bidderResponse: bidderResponse || "",
+    notes: notes || "",
+  });
+
+  return {
+    id: uid(),
+    createdAt: now,
+    updatedAt: now,
+    project: {
+      name: "Alta Vista",
+      location: "7400 S Alton Court, Centennial, CO 80112",
+      jobNo: "26-901",
+      date: "2026-10-26",
+      preparedBy: "",
+    },
+    gc: {
+      company: "Garrett Construction (TGCC)",
+      contact: "Nathan Orfanedes, Preconstruction Manager",
+      phone: "O: 317.886.7923 / M: 303.827.5515",
+      email: "norfanedes@thegarrettco.com",
+    },
+    bidder: {
+      company: "Initial Erosion Control Subcontractor (TBD - not yet bid)",
+      trade: "Initial Erosion Control Scope of Work (pre-bid document audit)",
+      contact: "",
+      phone: "",
+      email: "",
+      amount: "No bid or pricing exists yet. This checklist is a pre-bid audit of TGCC's own Initial Erosion Control scope-of-work template against the prime contract's Exhibit A Division 31 erosion-control language, the companion Staking SOW, and the open sequencing question already flagged in the Demolition SOW audit - plus industry-standard SWPPP/erosion-control practice. Use it to revise the SOW before issuing to bid.",
+    },
+    generalNotes:
+      "This Initial Erosion Control SOW is correctly titled and internally consistent (unlike the Staking SOW's " +
+      "mislabeled header), and its procurement/install scope (silt fence, reinforced silt fence, inlet/outlet " +
+      "protection, erosion control blanket, vehicle tracking controls, straw wattles, curb socks) is a standard, " +
+      "complete initial-phase BMP package. Its one real gap is sequencing: it never states whether this " +
+      "subcontractor's mobilization occurs before, during, or after the Demolition subcontractor's work, and it " +
+      "doesn't resolve which subcontractor - this one or Demolition - holds SWPPP/erosion-control responsibility " +
+      "while demolition is actively underway. That is the same open question already flagged in the Demolition SOW " +
+      "audit, now confirmed unresolved on this side too - reading this document didn't answer it. The division of " +
+      "labor with the Staking SOW is clean (Staking lays out/stakes the fence line; this subcontractor procures " +
+      "and installs the actual silt fence) but is worth a quick verbal confirmation in the scope meeting since it " +
+      "spans two separate subcontracts.",
+    sections: [
+      {
+        id: uid(),
+        title: "PRIORITY - Sequencing Gap",
+        items: [
+          item(
+            "Demolition-to-erosion-control handoff undefined",
+            "needs_clarification",
+            "Scope is \"Initial Erosion Control Measures as specified in the plans and specifications,\" referencing Sheet EC2 \"Initial GESC,\" but never states whether this subcontractor mobilizes before, during, or after Demolition, nor which subcontractor holds SWPPP compliance responsibility while demolition is actively underway - the same gap flagged from the other side in the Demolition SOW audit.",
+            "ADD explicit sequencing language defining the handoff between Demolition and this subcontractor, and state which party owns SWPPP compliance during any overlap period - the one item in this SOW that genuinely ties two separate subcontracts together with no defined boundary."
+          ),
+        ],
+      },
+      {
+        id: uid(),
+        title: "Typical Items to ADD / Confirm",
+        items: [
+          item(
+            "Confirm staking/install division of labor with Staking subcontractor",
+            "needs_clarification",
+            "This SOW assigns \"procurement and installation of all silt fence, reinforced silt fence, inlet protection, outlet protection, erosion control blanket, vehicle tracking controls, straw wattles, and curb socks.\" The Staking SOW separately assigns staking/layout of the fence line, \"to include silt fence and temporary fencing.\"",
+            "CONFIRM both subcontractors agree on this split during the scope meeting - appears clean on paper (staking = layout, this sub = procure/install) but is worth a direct verbal confirmation since it spans two subcontracts."
+          ),
+          item(
+            "Single drawing sheet referenced",
+            "needs_clarification",
+            "\"Drawings included, but are not limited to, Sheet EC2 'Initial GESC'\" - only one erosion control sheet is named.",
+            "CONFIRM whether additional EC sheets (EC1, EC3, etc.) exist and should be referenced, or that EC2 is genuinely the only applicable sheet for this initial phase."
+          ),
+          item(
+            "Maintenance/inspection frequency not tied to a deliverable",
+            "needs_clarification",
+            "\"Trade contractor shall make weekly site visits during the execution of this Scope of Work\" states a visit frequency but doesn't tie it to any specific inspection/reporting deliverable (e.g., SWPPP inspection log, BMP maintenance log).",
+            "Confirm whether a formal inspection log/report is expected from these weekly visits, and who it's submitted to - ties to whatever SWPPP recordkeeping the prime contract or local stormwater permit requires."
+          ),
+        ],
+      },
+      {
+        id: uid(),
+        title: "Drafting Defects",
+        items: [
+          item(
+            "ID Drawings / Specifications Book dates blank",
+            "needs_clarification",
+            "Same systemic gap found across every SOW reviewed to date (Demolition, Staking, Building Concrete): the \"ID Drawings\" and \"Specifications Book\" revision-date fields are never filled in.",
+            "FILL IN these dates uniformly across all trade SOWs before issuing to bid."
+          ),
+        ],
+      },
+      {
+        id: uid(),
+        title: "Well-Covered Items (acknowledged, no action needed)",
+        items: [
+          item(
+            "Scope matches Exhibit A Division 31 erosion control language",
+            "acknowledged",
+            "Exhibit A, Division 31 lists \"Erosion Control Measures required by Applicable Laws and Governmental Authorities\" as included scope. This SOW's procurement/install list (silt fence, reinforced silt fence, inlet/outlet protection, erosion control blanket, vehicle tracking controls, straw wattles, curb socks) is a standard, complete initial-phase BMP package consistent with that inclusion.",
+            ""
+          ),
+          item(
+            "Title and content are internally consistent",
+            "acknowledged",
+            "Unlike the Staking SOW, this document's title (\"Initial Erosion Control Scope of Work\") correctly matches its content - confirmed by direct comparison between the two documents.",
+            ""
+          ),
+        ],
+      },
+    ],
+  };
+}
+
+function buildConcreteSowAuditExampleChecklist() {
+  const now = new Date().toISOString();
+
+  const item = (text, status, bidderResponse, notes) => ({
+    id: uid(),
+    text,
+    status,
+    bidderResponse: bidderResponse || "",
+    notes: notes || "",
+  });
+
+  return {
+    id: uid(),
+    createdAt: now,
+    updatedAt: now,
+    project: {
+      name: "Alta Vista",
+      location: "7400 S Alton Court, Centennial, CO 80112",
+      jobNo: "26-901",
+      date: "2026-10-26",
+      preparedBy: "",
+    },
+    gc: {
+      company: "Garrett Construction (TGCC)",
+      contact: "Nathan Orfanedes, Preconstruction Manager",
+      phone: "O: 317.886.7923 / M: 303.827.5515",
+      email: "norfanedes@thegarrettco.com",
+    },
+    bidder: {
+      company: "Building Concrete Subcontractor (TBD - SOW template audit)",
+      trade: "Building Concrete Scope of Work (pre-bid document audit)",
+      contact: "",
+      phone: "",
+      email: "",
+      amount: "No bid or pricing exists yet against this specific SOW template. This checklist audits TGCC's own Building Concrete scope-of-work document (turn-key post-tension foundation concrete, Buildings 1-14 + detached garages, mail kiosk, trash compactor pad) against the prime contract's Exhibit A/E, the already-built \"Concrete (RCC)\" checklist (RCC's actual proposal for this trade, reviewed earlier in this project), and the KONE and Apex checklists. These two documents govern the same trade but were produced at different times - reconcile conflicts between them before award.",
+    },
+    generalNotes:
+      "This Building Concrete SOW is TGCC's own scope-of-work template for the turn-key post-tension foundation " +
+      "concrete package - distinct from RCC's actual bid proposal reviewed earlier in this project (the " +
+      "\"Concrete (RCC)\" checklist). Two issues stand out as priority: first, the SOW names \"the City of Colorado " +
+      "Springs, Colorado\" as the governing jurisdiction subcontractors must meet requirements/specifications for, " +
+      "even though the same document's own Project paragraph states the work is in Centennial, Colorado - a clear " +
+      "copy-paste error from a different project's template that needs correcting before this goes out, since a " +
+      "wrong-AHJ reference in a signed subcontract creates real permit/inspection confusion. Second, this SOW " +
+      "requires the subcontractor to \"include setting of all wet-set anchor bolts, bolts to be provided by " +
+      "others,\" but RCC's own previously-reviewed proposal explicitly excluded both furnishing AND installing " +
+      "threaded bars, rods, dowel baskets, embeds, and anchor bolts (Exclusion #8) - these two documents directly " +
+      "conflict on who sets anchor bolts, and need reconciling with whichever concrete subcontractor is actually " +
+      "engaged before relying on either one alone. Beyond those two, the SOW is largely consistent with RCC's " +
+      "proposal (building corners staked by others, subgrade graded/compacted by others, vapor barrier/PT " +
+      "cable/rebar scope matches) but has a handful of smaller scope-boundary items worth confirming in the " +
+      "meeting.",
+    sections: [
+      {
+        id: uid(),
+        title: "PRIORITY - Jurisdiction Error & Conflict with RCC's Proposal",
+        items: [
+          item(
+            "Wrong governing jurisdiction named",
+            "needs_clarification",
+            "\"This subcontractor shall be responsible to meet all requirements and specifications of the City of Colorado Springs, Colorado prior to starting of construction.\" Alta Vista is in Centennial, CO, not Colorado Springs - a copy-paste error from a different project's template; the same document's own Project paragraph correctly states the work is \"...in Centennial, Colorado.\"",
+            "CORRECT to City of Centennial, Colorado immediately - a wrong-AHJ reference in a signed subcontract is a real liability/confusion risk for permits and inspections."
+          ),
+          item(
+            "Wet-set anchor bolt installation conflicts with RCC's proposal exclusion",
+            "needs_clarification",
+            "This SOW requires the subcontractor to \"include setting of all 'wet-set' anchor bolts, bolts to be provided by others.\" RCC's own previously-reviewed proposal (Exclusion #8) excluded both furnishing AND installing threaded bars, rods, dowel baskets, embeds, and anchor bolts.",
+            "RECONCILE with RCC (or whichever concrete subcontractor is engaged) before relying on either document - confirm in writing that anchor bolt setting is included at the agreed price, since the two documents currently say opposite things."
+          ),
+        ],
+      },
+      {
+        id: uid(),
+        title: "Typical Items to ADD / Cross-Reference",
+        items: [
+          item(
+            "Amenity-area concrete scope not listed",
+            "needs_clarification",
+            "Scope list names \"Buildings 1-14, Clubhouse, Maintenance Building, trash enclosures, etc.\" but never mentions the monument sign footing, pool deck/shell, dog park fence footings, outdoor kitchen slab, or retaining wall footings called out elsewhere in Exhibit A.",
+            "CONFIRM these amenity-area concrete scopes are intentionally carried by another trade (e.g. Site Concrete / CTF) rather than silently dropped - the same monument sign/outdoor kitchen gap originally flagged on the RCC checklist."
+          ),
+          item(
+            "\"Counter flashing at perimeter\" - cross-check against Apex siding package",
+            "needs_clarification",
+            "\"Counter flashing at perimeter to be provided and installed by others\" likely corresponds to Apex's Metal Flashings Profile B (\"Base Flashing to cover foundation insulation,\" $20,314.00) from the Siding & Trim materials package.",
+            "CONFIRM this is the same scope to avoid a gap or double-count between the Building Concrete and Apex siding/flashing packages."
+          ),
+          item(
+            "Elevator pit dimensions - cross-check against KONE requirements",
+            "needs_clarification",
+            "\"This subcontractor is responsible to coordinate all dimensions with elevator manufacturer\" doesn't reference KONE's specific confirmed pit/shaft requirements (8'-8\" max hoistway width, 5'-0\" pit depth, 8.65\" min ICS wall depth) already flagged as open items on the KONE checklist.",
+            "CROSS-REFERENCE this item with the KONE elevator checklist so the concrete sub's pit dimensions match what KONE actually needs, not a generic coordination clause."
+          ),
+        ],
+      },
+      {
+        id: uid(),
+        title: "Items to Edit / Clarify",
+        items: [
+          item(
+            "Sub-grade prep/compaction \"by others\" - confirm scope boundary",
+            "needs_clarification",
+            "\"All building pads shall be graded by others to the required subgrade elevation to plus or minus (+/-) two tenths of a foot (.20'). All sub grade material/sub base materials shall be compacted by others prior to concrete installations.\" Assumes an earthwork/sitework subcontractor handles this ahead of the concrete sub.",
+            "CONFIRM which subcontractor carries sub-grade prep (+/- 0.20') and compaction, and that it doesn't conflict with Division 31's grading scope or the $400,000 Grading/Soil Export allowance (Exhibit C-1)."
+          ),
+        ],
+      },
+      {
+        id: uid(),
+        title: "Drafting Defects",
+        items: [
+          item(
+            "ID Drawings / Specifications Book dates blank",
+            "needs_clarification",
+            "Same systemic gap found across every SOW reviewed to date (Demolition, Staking, Initial Erosion Control): the \"ID Drawings\" and \"Specifications Book\" revision-date fields are never filled in.",
+            "FILL IN these dates uniformly across all trade SOWs before issuing to bid."
+          ),
+          item(
+            "Two-year warranty here vs. one-year warranty in the Demolition SOW",
+            "needs_clarification",
+            "This SOW carries a two (2) year warranty, while the Demolition SOW carries a one (1) year warranty.",
+            "CONFIRM this differential is intentional (structural concrete commonly carries a longer warranty than demolition) rather than a copy-paste inconsistency between templates."
+          ),
+        ],
+      },
+      {
+        id: uid(),
+        title: "Well-Covered Items (acknowledged, no action needed)",
+        items: [
+          item(
+            "Building corners staked by others - matches the Staking SOW",
+            "acknowledged",
+            "\"Building corners will be set by others and shall be protected by this contractor, as well as the building elevation stake.\" Matches the Staking SOW's \"Building Layout\" and \"Building Layout (Post-Footing)\" items exactly - clean, confirmed cross-trade coordination.",
+            ""
+          ),
+          item(
+            "Sales tax (4.0%) correctly stated",
+            "acknowledged",
+            "\"Includes all sales tax (4.0%), permits, & freight\" matches Exhibit A's stated 4% tax rate - no tax-rate error, unlike a couple of earlier trade packages reviewed on this project.",
+            ""
+          ),
+          item(
+            "Vapor barrier / PT cable / rebar / stressing scope consistent with RCC's proposal",
+            "acknowledged",
+            "Provide/install vapor barrier, curing compound, post-tension cables and rebar reinforcement, and stressing scope all line up with RCC's own proposal inclusions - no conflict here, unlike the anchor bolt item.",
+            ""
+          ),
+        ],
+      },
+    ],
+  };
+}
