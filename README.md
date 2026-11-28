@@ -32,3 +32,11 @@ Data is saved to the browser's `localStorage`, per browser/device.
 - **Export CSV** / **Export JSON** / **Print / PDF** for sharing outside the
   app; **Import JSON** to bring a previously exported checklist back in.
 - **Duplicate** an existing checklist as a starting point for the next bid.
+
+## Backgammon Coach (`backgammon/`)
+
+A separate single-file app: `backgammon/index.html`. Open it in a browser to
+play backgammon against the computer with a built-in coach that grades every
+move. It has four difficulty levels (Beginner → Expert) that cut back hints,
+takebacks and feedback as you climb, plus opening-roll and best-move drills,
+lessons, and progress tracking saved to `localStorage`.
